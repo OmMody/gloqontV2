@@ -28,14 +28,17 @@ export default function PortfolioOptimizerPage() {
   // Start the portfolio optimizer tutorial when the page loads with tutorial param and no tutorial is active
   useEffect(() => {
     const tutorialParam = searchParams.get('tutorial');
-    if (tutorialParam === 'portfolio' || !tutorialParam && !isTutorialActive) {
-      // If no tutorial param is present, it means this is the first page in the sequence
-      const timer = setTimeout(() => {
-        startTutorial(PORTFOLIO_OPTIMIZER_TUTORIAL);
-      }, 500); // Small delay to ensure DOM is ready
+    const shouldStartTutorial =
+      !isTutorialActive && (tutorialParam === 'portfolio' || !tutorialParam);
 
-      return () => clearTimeout(timer);
-    }
+    if (!shouldStartTutorial) return;
+
+    // If no tutorial param is present, it means this is the first page in the sequence
+    const timer = setTimeout(() => {
+      startTutorial(PORTFOLIO_OPTIMIZER_TUTORIAL);
+    }, 500); // Small delay to ensure DOM is ready
+
+    return () => clearTimeout(timer);
   }, [searchParams, startTutorial, isTutorialActive]);
 
   const [marketPrices, setMarketPrices] = useState<Record<string, number>>({});

@@ -50,6 +50,9 @@ export const TutorialProvider: React.FC<TutorialProviderProps> = ({ children }) 
   }, []);
 
   const startTutorial = (tutorialSteps: TutorialStep[]) => {
+    if (isTutorialActive && steps.length > 0) {
+      return;
+    }
     setSteps(tutorialSteps);
     setCurrentStep(0);
     setIsTutorialActive(true);
