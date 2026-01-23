@@ -62,8 +62,9 @@ export default function ScenarioSimulationPage() {
 
   // Start the scenario simulation tutorial when the page loads with tutorial param and no tutorial is active
   useEffect(() => {
+    const hasCompletedTutorial = localStorage.getItem('hasCompletedTutorial');
     const tutorialParam = searchParams.get('tutorial');
-    if (tutorialParam === 'scenario' && !isTutorialActive) {
+    if (tutorialParam === 'scenario' && !isTutorialActive && !hasCompletedTutorial) {
       const timer = setTimeout(() => {
         startTutorial(SCENARIO_SIMULATION_TUTORIAL);
       }, 500); // Small delay to ensure DOM is ready

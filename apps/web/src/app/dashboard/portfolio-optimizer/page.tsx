@@ -27,9 +27,10 @@ export default function PortfolioOptimizerPage() {
 
   // Start the portfolio optimizer tutorial when the page loads with tutorial param and no tutorial is active
   useEffect(() => {
+    const hasCompletedTutorial = localStorage.getItem('hasCompletedTutorial');
     const tutorialParam = searchParams.get('tutorial');
     const shouldStartTutorial =
-      !isTutorialActive && (tutorialParam === 'portfolio' || !tutorialParam);
+      !hasCompletedTutorial && !isTutorialActive && (tutorialParam === 'portfolio' || !tutorialParam);
 
     if (!shouldStartTutorial) return;
 

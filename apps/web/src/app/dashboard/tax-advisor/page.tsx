@@ -64,8 +64,9 @@ export default function TaxAdvisorPage() {
 
   // Start the tax advisor tutorial when the page loads with tutorial param and no tutorial is active
   useEffect(() => {
+    const hasCompletedTutorial = localStorage.getItem('hasCompletedTutorial');
     const tutorialParam = searchParams.get('tutorial');
-    if (tutorialParam === 'tax-advisor' && !isTutorialActive) {
+    if (tutorialParam === 'tax-advisor' && !isTutorialActive && !hasCompletedTutorial) {
       const timer = setTimeout(() => {
         startTutorial(TAX_ADVISOR_TUTORIAL);
       }, 500); // Small delay to ensure DOM is ready

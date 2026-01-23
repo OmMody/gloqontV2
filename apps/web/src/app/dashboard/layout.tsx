@@ -116,15 +116,6 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
                 );
               })}
 
-              {/* Tutorial button */}
-              <button
-                id="tutorial-guide-button"
-                onClick={() => startTutorial(FIRST_TIME_TUTORIAL_STEPS)}
-                className="flex items-center gap-3 rounded-xl px-3 py-2 border bg-white/0 text-white border-white/0 hover:bg-white/10 hover:border-white/10 w-full"
-              >
-                <span className="h-2.5 w-2.5 rounded-full bg-white/40"></span>
-                <span className={collapsed ? "hidden" : "text-sm"}>Tutorial Guide</span>
-              </button>
             </div>
           </nav>
 
@@ -144,6 +135,14 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
               <br />
               Protected routes
             </div>
+            <button
+              id="tutorial-guide-button"
+              onClick={() => startTutorial(FIRST_TIME_TUTORIAL_STEPS)}
+              className="mt-3 inline-flex items-center gap-2 rounded-lg border border-white/10 bg-white/5 px-2 py-1 text-[11px] text-white/80 hover:bg-white/10"
+            >
+              <span className="h-2 w-2 rounded-full bg-white/40" />
+              <span className={collapsed ? "hidden" : ""}>Run tutorial</span>
+            </button>
           </div>
         </div>
       </aside>

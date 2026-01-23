@@ -58,7 +58,7 @@ const TutorialOverlay: React.FC<TutorialOverlayProps> = ({ children }) => {
       overlay.style.pointerEvents = 'none';
 
       // Add a slight margin to make the highlight more visible
-      overlay.style.boxShadow = '0 0 0 9999px rgba(0, 0, 0, 0.7)';
+      overlay.style.boxShadow = '0 0 0 9999px rgba(0, 0, 0, 0.35)';
       overlay.style.borderRadius = '12px';
       overlay.style.transform = 'scale(1.05)'; // Zoom effect
       overlay.style.transition = 'all 0.3s ease';
@@ -151,7 +151,7 @@ const TutorialOverlay: React.FC<TutorialOverlayProps> = ({ children }) => {
       {children}
       {/* Overlay to dim the rest of the screen */}
       <div
-        className="fixed inset-0 bg-black/70 z-50 pointer-events-auto"
+        className="fixed inset-0 bg-black/40 z-50 pointer-events-auto"
         style={{ zIndex: 9997 }}
         onClick={endTutorial}
       />
@@ -161,7 +161,7 @@ const TutorialOverlay: React.FC<TutorialOverlayProps> = ({ children }) => {
         ref={overlayRef}
         className="fixed border-4 border-yellow-400 rounded-xl z-50 animate-pulse shadow-lg shadow-yellow-400/50"
         style={{
-          boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.5)',
+          boxShadow: '0 0 0 9999px rgba(0, 0, 0, 0.35)',
           borderRadius: '12px',
           transition: 'all 0.3s ease',
           transform: 'scale(1.05)', // Slight zoom effect
