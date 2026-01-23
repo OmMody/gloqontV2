@@ -27,9 +27,10 @@ export default function PortfolioOptimizerPage() {
 
   // Start the portfolio optimizer tutorial when the page loads with tutorial param and no tutorial is active
   useEffect(() => {
+    const hasCompletedTutorial = localStorage.getItem('hasCompletedTutorial');
     const tutorialParam = searchParams.get('tutorial');
     const shouldStartTutorial =
-      !isTutorialActive && (tutorialParam === 'portfolio' || !tutorialParam);
+      !hasCompletedTutorial && !isTutorialActive && (tutorialParam === 'portfolio' || !tutorialParam);
 
     if (!shouldStartTutorial) return;
 
@@ -295,6 +296,7 @@ export default function PortfolioOptimizerPage() {
                 {loading ? "Working..." : "Validate"}
               </button>
               <button
+                id="save-button"
                 onClick={doSave}
                 disabled={!canRun}
                 className="flex-1 rounded-xl border border-white/10 bg-white/5 py-2.5 font-medium hover:bg-white/10 disabled:opacity-60"
@@ -304,6 +306,7 @@ export default function PortfolioOptimizerPage() {
             </div>
 
             <button
+              id="risk-object-button"
               onClick={doRiskObject}
               disabled={!canRun}
               className="mt-2 w-full rounded-xl border border-white/10 bg-black/20 py-2.5 font-medium hover:bg-white/10 disabled:opacity-60"
@@ -312,6 +315,7 @@ export default function PortfolioOptimizerPage() {
             </button>
 
             <button
+              id="analyze-risk-button"
               onClick={doAnalyze}
               disabled={!canRun}
               className="mt-2 w-full rounded-xl border border-white/10 bg-white/5 py-2.5 font-medium hover:bg-white/10 disabled:opacity-60"
@@ -336,6 +340,7 @@ export default function PortfolioOptimizerPage() {
               <div className="text-sm text-white/60">Tickers + weights. Backend enforces 100% total.</div>
             </div>
             <button
+              id="add-row-button"
               onClick={addRow}
               className="rounded-xl border border-white/10 bg-white/5 px-4 py-2 text-sm hover:bg-white/10"
             >
