@@ -33,38 +33,62 @@ export const PORTFOLIO_OPTIMIZER_TUTORIAL: TutorialStep[] = [
   {
     id: 'portfolio-name',
     title: 'Portfolio Name',
-    description: 'Give your portfolio a name to easily identify it later.',
+    description: 'Name this portfolio so you can find it later in your saved list.',
     elementId: 'portfolio-name-input',
   },
   {
     id: 'risk-budget',
     title: 'Risk Budget',
-    description: 'Select your risk tolerance level. This affects how the optimizer allocates your investments.',
+    description: 'Choose the risk profile that guides optimization and analysis.',
     elementId: 'risk-budget-selector',
   },
   {
     id: 'total-value',
     title: 'Total Portfolio Value',
-    description: 'This is calculated automatically based on the quantities and current market prices of your holdings.',
+    description: 'This total updates based on the quantities and live prices for your positions.',
     elementId: 'total-portfolio-value',
   },
   {
     id: 'allocation',
     title: 'Total Allocation',
-    description: 'Your portfolio must sum to 100%. The optimizer will validate this before processing.',
+    description: 'Your weights must add up to 100% before you can validate or run analysis.',
     elementId: 'total-allocation',
   },
   {
     id: 'positions-table',
     title: 'Positions Table',
-    description: 'Add your stock positions here. Enter ticker symbols and quantities. The system will fetch current prices automatically.',
+    description: 'Add each holding with a ticker and quantity. Prices are pulled automatically.',
     elementId: 'positions-table',
+  },
+  {
+    id: 'add-position',
+    title: 'Add Positions',
+    description: 'Use this to insert a new row when you want to add another ticker.',
+    elementId: 'add-row-button',
   },
   {
     id: 'validate-button',
     title: 'Validate Button',
-    description: 'Click this to validate your portfolio before saving or optimizing.',
+    description: 'Validate confirms your weights sum to 100% and the portfolio is ready.',
     elementId: 'validate-button',
+  },
+  {
+    id: 'save-button',
+    title: 'Save Portfolio',
+    description: 'Save your current portfolio so it is available in other tools.',
+    elementId: 'save-button',
+  },
+  {
+    id: 'risk-object-button',
+    title: 'Generate Risk Object',
+    description: 'Create the risk object foundation used by downstream analysis.',
+    elementId: 'risk-object-button',
+  },
+  {
+    id: 'analyze-risk-button',
+    title: 'Analyze Risk',
+    description: 'Run a deeper analysis using real market data.',
+    elementId: 'analyze-risk-button',
   }
 ];
 
