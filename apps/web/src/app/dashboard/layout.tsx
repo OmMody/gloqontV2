@@ -4,6 +4,8 @@ import { usePathname } from "next/navigation";
 import Link from "next/link";
 import { useEffect, useState } from "react";
 import { apiFetch } from "@/lib/api";
+import { useTutorial } from "@/components/tutorial/TutorialContext";
+import { PORTFOLIO_OPTIMIZER_TUTORIAL } from "@/components/tutorial/tutorialContent";
 
 const nav = [
   { label: "Portfolio Optimizer", href: "/dashboard/portfolio-optimizer", id: "portfolio-optimizer-link" },
@@ -15,6 +17,7 @@ const nav = [
 export default function DashboardLayout({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
   const [collapsed, setCollapsed] = useState(false);
+  const { startTutorial } = useTutorial();
 
   // Persist collapsed state
   useEffect(() => {
@@ -72,11 +75,17 @@ export default function DashboardLayout({ children }: { children: React.ReactNod
             <div className="space-y-1">
               {nav.map((item) => {
                 const active = pathname === item.href;
+                const shouldStartPortfolioTutorial = item.href === "/dashboard/portfolio-optimizer";
                 return (
                   <Link
                     key={item.href}
                     id={item.id}
                     href={item.href}
+                    onClick={() => {
+                      if (shouldStartPortfolioTutorial) {
+                        startTutorial(PORTFOLIO_OPTIMIZER_TUTORIAL);
+                      }
+                    }}
                     className={[
                       "flex items-center gap-3 rounded-xl px-3 py-2 border transition-colors",
                       active
